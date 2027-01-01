@@ -21,7 +21,7 @@ simulation and hydration free energy:
 | Notebook | What it does |
 |---|---|
 | [`implicit_solvent.ipynb`](tutorial/implicit_solvent.ipynb) | GBSA-OBC2: vacuum and GBSA sampling in JAX, then BAR |
-| [`explicit_solvent.ipynb`](tutorial/explicit_solvent.ipynb) | TIP3P water: NPT sampling in OpenMM, then BAR for the change relative to the stored AM1-BCC value |
+| [`explicit_solvent.ipynb`](tutorial/explicit_solvent.ipynb) | TIP3P water: λ-window decoupling with MBAR for AM1-BCC, then BAR for the change to model charges |
 
 They need an NVIDIA GPU and the `gbsa` environment as the Jupyter kernel. To
 register it with an existing Jupyter installation:
@@ -30,8 +30,9 @@ register it with an existing Jupyter installation:
     python -m ipykernel install --user --name gbsa
 
 The simulations are shorter than in the evaluation (500 frames, 500 steps apart,
-instead of 1000 and 1000), so the numbers differ somewhat from
-`data/hydration_results.csv`.
+instead of 1000 and 1000; 200 ps per λ-window), so the numbers differ somewhat
+from `data/hydration_results.csv`. The AM1-BCC values there are from FreeSolv,
+which used an older GAFF than the notebook.
 
 ## Contents
 
