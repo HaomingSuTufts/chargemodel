@@ -13,10 +13,31 @@ The environment file is an export of the env as of 2026-12-31 (Linux, CUDA 12),
 which the evaluation was run with. Older runs may have used earlier package versions. Run everything from the repository root. Job scripts name no
 partition or account: add them to the `sbatch` call.
 
+## Tutorial
+
+Two notebooks in `tutorial/` take one molecule from SMILES to model charges,
+simulation and hydration free energy:
+
+| Notebook | What it does |
+|---|---|
+| [`implicit_solvent.ipynb`](tutorial/implicit_solvent.ipynb) | GBSA-OBC2: vacuum and GBSA sampling in JAX, then BAR |
+| [`explicit_solvent.ipynb`](tutorial/explicit_solvent.ipynb) | TIP3P water: NPT sampling in OpenMM, then BAR for the change relative to the stored AM1-BCC value |
+
+They need an NVIDIA GPU and the `gbsa` environment as the Jupyter kernel. To
+register it with an existing Jupyter installation:
+
+    conda activate gbsa
+    python -m ipykernel install --user --name gbsa
+
+The simulations are shorter than in the evaluation (500 frames, 500 steps apart,
+instead of 1000 and 1000), so the numbers differ somewhat from
+`data/hydration_results.csv`.
+
 ## Contents
 
 | Path | What |
 |---|---|
+| `tutorial/` | the two notebooks above |
 | `gbsa_edition/delta_train.py` | implicit training |
 | `gbsa_edition/explicit_solvent/train_test_real.py` | explicit training |
 | `gbsa_edition/jaxmd_backend/` | JAX energies and MD samplers (implicit) |
@@ -47,7 +68,7 @@ each `_std` column is the sampling uncertainty of the column before it.
 ## Weights
 
 | Model | File |
-|---|---|---|
+|---|---|
 | implicit | `checkpoints/production/implicit_production.eqx`|
 | explicit | `checkpoints/production/explicit_production.eqx` |
 
@@ -73,10 +94,7 @@ CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 The external set comes from the ATB3.0 validation data,
 https://github.com/ATB-UQ/ATB3.0_validation_data, the supplementary data of
-Stroet et al. (2018) below. That repository states no licence. We include the
-values with attribution and do not relicense them. The Automated Topology
-Builder website (https://atb.uq.edu.au/) has its own conditions of use. Among
-the 109 molecules, we corrected the structures (SMILES and InChI) of 28.
+Stroet et al. (2018) below.
 
 `gbsa_edition/jaxmd_backend/barostat.py` is adapted from OpenMM's Monte Carlo
 barostat.
