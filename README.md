@@ -46,10 +46,10 @@ each `_std` column is the sampling uncertainty of the column before it.
 
 ## Weights
 
-| Model | File | Network |
+| Model | File |
 |---|---|---|
-| implicit | `checkpoints/production/implicit_production.eqx` (training epoch 270) | 5 layers, hidden 256 |
-| explicit | `checkpoints/production/explicit_production.eqx` (training epoch 133) | 3 layers, hidden 128 |
+| implicit | `checkpoints/production/implicit_production.eqx`|
+| explicit | `checkpoints/production/explicit_production.eqx` |
 
 ## Run
 
@@ -60,16 +60,38 @@ each `_std` column is the sampling uncertainty of the column before it.
 
 Quick check of the sampler: `pytest gbsa_edition/test/test_vacuum_sampler.py`.
 
-## What reproduces, and what does not
+## Licence and data sources
 
-- Evaluation with the shipped weights reproduces results up to MD sampling noise.
-- The shipped implicit weights were trained before a bug fix in the vacuum
-  sampler (it sampled the solvated potential). The code here has the fix, so
-  retraining follows the same workflow but does not give identical weights.
-- The current defaults in `gbsa_edition/config.py` (5000 frames, 1 ps apart) may
-  differ from the settings of the run that produced the implicit production weights.
-- Differences from the code used for the original runs: implicit training reads
-  `split.csv` (the original drew a random split) and has size overrides
-  (`IMPLICIT_*`); the explicit evaluation can build the data for a single
-  molecule; the implicit trainer initialises the optimizer on array leaves only,
-  as current JAX requires. Retraining writes to `checkpoints/*retrain*`, not over the shipped weights.
+| What | Terms |
+|---|---|
+| Code | MIT, see `LICENSE` |
+| Production weights and our computed free energies and uncertainties | CC BY 4.0 |
+| FreeSolv data: `SAMPL.csv`, and the FreeSolv molecules and experimental values in `split.csv`, `md_results_with_expt.csv` and `hydration_results.csv` | CC BY 4.0, from FreeSolv; reformatted here, with our train/validation/test split and results added |
+| External set: `cleaned_new_data.csv`, and the `expt` values of the `external` rows in `hydration_results.csv` | From the Automated Topology Builder (ATB). **Not covered by the licences above**; the ATB conditions of use apply |
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+The ATB conditions of use (https://atb.uq.edu.au/) give free access to academic
+users at publicly funded teaching or research institutions, require ATB to be
+acknowledged as the source, and treat other use as commercial. Check them, or
+contact ATB, before reusing the external set. Among its 109 molecules, we
+corrected the structures (SMILES and InChI) of 28.
+
+`gbsa_edition/jaxmd_backend/barostat.py` is adapted from OpenMM's Monte Carlo
+barostat.
+
+Please cite the data sources:
+
+- D. L. Mobley and J. P. Guthrie, FreeSolv: a database of experimental and
+  calculated hydration free energies, with input files. *J. Comput.-Aided Mol.
+  Des.* **28**, 711-720 (2014). https://doi.org/10.1007/s10822-014-9747-x
+- G. Duarte Ramos Matos et al., Approaches for calculating solvation free
+  energies and enthalpies demonstrated with an update of the FreeSolv database.
+  *J. Chem. Eng. Data* **62**, 1559-1569 (2017).
+  https://doi.org/10.1021/acs.jced.7b00104
+- M. Stroet et al., Automated Topology Builder version 3.0: prediction of
+  solvation free enthalpies in water and hexane. *J. Chem. Theory Comput.*
+  **14**, 5834-5845 (2018). https://doi.org/10.1021/acs.jctc.8b00768
+- A. K. Malde et al., An Automated force field Topology Builder (ATB) and
+  repository: version 1.0. *J. Chem. Theory Comput.* **7**, 4026-4037 (2011).
+  https://doi.org/10.1021/ct200196m
