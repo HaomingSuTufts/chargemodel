@@ -67,15 +67,16 @@ Quick check of the sampler: `pytest gbsa_edition/test/test_vacuum_sampler.py`.
 | Code | MIT, see `LICENSE` |
 | Production weights and our computed free energies and uncertainties | CC BY 4.0 |
 | FreeSolv data: `SAMPL.csv`, and the FreeSolv molecules and experimental values in `split.csv`, `md_results_with_expt.csv` and `hydration_results.csv` | CC BY 4.0, from FreeSolv; reformatted here, with our train/validation/test split and results added |
-| External set: `cleaned_new_data.csv`, and the `expt` values of the `external` rows in `hydration_results.csv` | From the Automated Topology Builder (ATB). **Not covered by the licences above**; the ATB conditions of use apply |
+| External set: `cleaned_new_data.csv`, and the `expt` values of the `external` rows in `hydration_results.csv` | From the ATB3.0 validation data (below). **Not covered by the licences above**; please cite the source |
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-The ATB conditions of use (https://atb.uq.edu.au/) give free access to academic
-users at publicly funded teaching or research institutions, require ATB to be
-acknowledged as the source, and treat other use as commercial. Check them, or
-contact ATB, before reusing the external set. Among its 109 molecules, we
-corrected the structures (SMILES and InChI) of 28.
+The external set comes from the ATB3.0 validation data,
+https://github.com/ATB-UQ/ATB3.0_validation_data, the supplementary data of
+Stroet et al. (2018) below. That repository states no licence. We include the
+values with attribution and do not relicense them. The Automated Topology
+Builder website (https://atb.uq.edu.au/) has its own conditions of use. Among
+the 109 molecules, we corrected the structures (SMILES and InChI) of 28.
 
 `gbsa_edition/jaxmd_backend/barostat.py` is adapted from OpenMM's Monte Carlo
 barostat.
